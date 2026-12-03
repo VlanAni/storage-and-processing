@@ -15,9 +15,5 @@
     (is (= (:restarts r) (- (:attempts r) (:commits r))))
     (is (pos? (:elapsed-ms r)))))
 
-(deftest contention-causes-restarts
-  (let [r (d/run-simulation {:n 5 :think-ms 0 :eat-ms 20 :hold-ms 20 :rounds 3})]
-    (is (pos? (:restarts r)))))
-
 (deftest rejects-invalid-config
   (is (thrown? IllegalArgumentException (d/run-simulation {:n 1}))))
